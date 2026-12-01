@@ -829,6 +829,208 @@
     });
 
     // Generator QR
+  <script>
+    let isExamRunning = false;
+    let allowExitNavigation = false;
+    let strikes = 0;
+    let activeUrl = "";
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let qrScanner = null;
+    let wakeLockSentinel = null;
+
+    // Web Audio API Alarm Generator
+    let audioCtx = null;
+    let alarmTimer = null;
+
+    function playBeepPattern() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        [0, 0.22, 0.44].forEach(offset => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(880, now + offset);
+          gain.gain.setValueAtTime(0.22, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.19);
+        });
+      } catch (_) {}
+    }
+
+    function startAlarm(reasonText) {
+      if (!isExamRunning) return;
+      strikes++;
+      document.getElementById("strikeNum").textContent = strikes;
+      document.getElementById("alarmStrikeText").textContent = strikes;
+      document.getElementById("alarmReason").textContent = reasonText;
+      document.getElementById("alarmOverlay").classList.add("active");
+
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 120, 300, 120, 400]);
+      }
+
+      playBeepPattern();
+      clearInterval(alarmTimer);
+      alarmTimer = setInterval(playBeepPattern, 950);
+    }
+
+    function stopAlarm() {
+      clearInterval(alarmTimer);
+      alarmTimer = null;
+      document.getElementById("alarmOverlay").classList.remove("active");
+    }
+
+    async function lockScreenEnvironment() {
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (_) {}
+
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+        }
+      } catch (_) {}
+    }
+
+    async function unlockScreenEnvironment() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (_) {}
+
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+    }
+
+    async function dismissAlarmAndLock() {
+      stopAlarm();
+      await lockScreenEnvironment();
+    }
+
+    function goPage(btn) {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(btn.dataset.target).classList.add("active");
+      if (btn.dataset.target === "page-history") renderHistory();
+    }
+
+    function cleanUrl(raw) {
+      let s = raw.trim();
+      if (!s) return "";
+      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+      return s;
+    }
+
+    document.getElementById("urlInput").addEventListener("input", () => {
+      document.getElementById("urlBox").classList.remove("error");
+    });
+
+    async function launchExam(customUrl) {
+      const box = document.getElementById("urlBox");
+      const raw = customUrl || document.getElementById("urlInput").value;
+      const url = cleanUrl(raw);
+
+      if (!url) {
+        box.classList.add("error");
+        document.getElementById("urlInput").focus();
+        return;
+      }
+      box.classList.remove("error");
+
+      activeUrl = url;
+      strikes = 0;
+      secondsElapsed = 0;
+      isExamRunning = true;
+      allowExitNavigation = false;
+
+      document.getElementById("strikeNum").textContent = "0";
+      document.getElementById("hudUrl").textContent = url.replace(/^https?:\/\//, "");
+      document.getElementById("examFrame").src = url;
+      document.getElementById("examScreen").classList.add("active");
+
+      history.pushState({ examLock: true }, "", location.href);
+
+      saveHistory(url);
+      startClock();
+      await lockScreenEnvironment();
+    }
+
+    function startClock() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+        const s = String(secondsElapsed % 60).padStart(2, "0");
+        document.getElementById("hudTimer").textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function refreshExam() {
+      if (activeUrl) document.getElementById("examFrame").src = activeUrl;
+    }
+
+    async function requestExitExam() {
+      const yakin = confirm("Keluar dari sesi ujian? Pastikan pengerjaan sudah selesai.");
+      if (!yakin) {
+        await lockScreenEnvironment();
+        return;
+      }
+      allowExitNavigation = true;
+      isExamRunning = false;
+      clearInterval(timerInterval);
+      stopAlarm();
+      document.getElementById("examFrame").src = "about:blank";
+      document.getElementById("examScreen").classList.remove("active");
+      await unlockScreenEnvironment();
+    }
+
+    // Hanya bunyi saat tab/layar benar-benar disembunyikan atau pindah aplikasi
+    document.addEventListener("visibilitychange", () => {
+      if (isExamRunning && document.hidden) {
+        startAlarm("Layar disembunyikan atau terdeteksi pindah tab/aplikasi.");
+      } else if (isExamRunning && !document.hidden) {
+        lockScreenEnvironment();
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      if (isExamRunning && !allowExitNavigation) {
+        history.pushState({ examLock: true }, "", location.href);
+        startAlarm("Tombol kembali ditekan. Gunakan tombol 'Keluar Ujian' untuk mengakhiri sesi.");
+      }
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (isExamRunning && !allowExitNavigation) {
+        e.preventDefault();
+        e.returnValue = "Sesi ujian masih berlangsung.";
+        return e.returnValue;
+      }
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (isExamRunning) e.preventDefault();
+    });
+
+    // Generator QR
     function makeQr() {
       const box = document.getElementById("qrBox");
       const url = cleanUrl(document.getElementById("qrInput").value);
