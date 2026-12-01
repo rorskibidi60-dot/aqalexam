@@ -19,7 +19,9 @@
       --muted: #94a3b8;
       --danger: #f43f5e;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -29,6 +31,7 @@
       display: flex;
       justify-content: center;
     }
+
     .phone-frame {
       width: 100%;
       max-width: 460px;
@@ -38,21 +41,27 @@
       flex-direction: column;
       padding-bottom: 82px;
     }
+
     .header {
       padding: 22px 20px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
+
     .brand { display: flex; align-items: center; gap: 12px; }
+
     .brand-mark {
       width: 40px; height: 40px; border-radius: 13px;
       background: linear-gradient(135deg, #10b981 0%, #047857 100%);
       display: grid; place-items: center;
       font-weight: 900; font-size: 16px; color: #022c22;
+      box-shadow: 0 8px 20px var(--primary-glow);
     }
+
     .brand-text h1 { margin: 0; font-size: 1.18rem; font-weight: 800; }
     .brand-text span { font-size: 0.75rem; color: var(--primary); font-weight: 600; }
+
     .status-chip {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 11px; border-radius: 99px;
@@ -60,106 +69,142 @@
       border: 1px solid rgba(16, 185, 129, 0.25);
       color: #6ee7b7; font-size: 0.74rem; font-weight: 700;
     }
+
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+
     .page { display: none; padding: 8px 20px 24px; flex: 1; flex-direction: column; }
     .page.active { display: flex; }
+
     .panel {
       background: var(--surface); border: 1px solid var(--card-border);
       border-radius: 22px; padding: 20px; margin-bottom: 16px;
     }
+
     .panel-title { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; }
     .panel-sub { margin: 0 0 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
     .url-box {
       background: var(--card); border: 1.5px solid rgba(255, 255, 255, 0.1);
       border-radius: 15px; padding: 6px 6px 6px 14px;
       display: flex; align-items: center; gap: 8px;
     }
+
     .url-box.error { border-color: var(--danger); }
+
     .url-box input {
       flex: 1; border: none; background: transparent;
       color: var(--text); font-size: 0.94rem; outline: none; padding: 10px 0;
     }
+
     .qr-scan-btn {
       background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
       border: none; border-radius: 11px; padding: 10px 12px;
       font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
+
     .err-text { display: none; color: #fda4af; font-size: 0.78rem; margin: 8px 0 0 4px; }
     .url-box.error + .err-text { display: block; }
+
     .btn {
       width: 100%; border: none; border-radius: 15px; padding: 15px 18px;
       font-size: 0.94rem; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
+
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #022c22; margin-top: 16px; }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-soft { background: var(--card); color: var(--text); border: 1px solid var(--card-border); }
     .btn-danger { background: var(--danger); color: #fff; }
+
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     .mini-card {
       background: var(--surface); border: 1px solid var(--card-border);
       border-radius: 16px; padding: 14px;
     }
+
     .mini-card strong { display: block; font-size: 0.86rem; margin-bottom: 4px; }
     .mini-card span { font-size: 0.76rem; color: var(--muted); line-height: 1.35; display: block; }
+
     .bottom-nav {
       position: fixed; bottom: 0; width: 100%; max-width: 460px;
       background: rgba(17, 24, 39, 0.96); border-top: 1px solid var(--card-border);
       display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px 12px; z-index: 30;
     }
+
     .nav-item {
       border: none; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 0.72rem; font-weight: 600; cursor: pointer; padding: 6px 4px;
     }
+
     .nav-item.active { color: var(--primary); }
+
     .qr-preview {
       margin-top: 18px; background: var(--card); border-radius: 18px;
       padding: 20px; display: none; flex-direction: column; align-items: center; text-align: center;
     }
+
     .qr-preview.show { display: flex; }
     #qrcode { background: #fff; padding: 14px; border-radius: 14px; margin-bottom: 12px; }
+
     .hist-card {
       background: var(--surface); border: 1px solid var(--card-border);
       border-radius: 15px; padding: 14px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
+
     .modal-bg {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
+
     .modal-bg.open { display: flex; }
+
     .modal-card {
       width: 100%; max-width: 410px; background: var(--surface);
       border: 1px solid var(--card-border); border-radius: 22px; padding: 20px;
     }
+
     #reader { width: 100%; border-radius: 14px; overflow: hidden; margin: 14px 0; }
+
     .exam-screen {
       position: fixed; inset: 0; background: #090d16;
       z-index: 100; display: none; flex-direction: column;
     }
+
     .exam-screen.active { display: flex; }
+
     .exam-hud {
       background: #111827; border-bottom: 1px solid var(--card-border);
       padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem;
     }
+
     .hud-tag {
       padding: 4px 10px; border-radius: 99px; font-weight: 700;
       background: rgba(244, 63, 94, 0.16); color: #fda4af;
     }
+
     .lock-banner {
       background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
       font-size: 0.72rem; padding: 6px 14px; text-align: center;
     }
+
     #examFrame { flex: 1; width: 100%; border: none; background: #fff; }
+
     .exam-controls {
       background: #111827; border-top: 1px solid var(--card-border);
       padding: 10px 14px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px;
     }
+
     .alarm-overlay {
       position: fixed; inset: 0; background: rgba(127, 29, 29, 0.94);
       z-index: 150; display: none; align-items: center; justify-content: center; padding: 20px; text-align: center;
     }
+
     .alarm-overlay.active { display: flex; }
+
     .alarm-box {
       background: #111827; border: 2px solid #fda4af; border-radius: 24px;
       padding: 24px 20px; max-width: 390px; width: 100%;
@@ -185,10 +230,10 @@
         <p class="panel-sub">Tempel tautan soal CBT dari sekolah atau pindai kode QR untuk masuk ke mode layar terkunci.</p>
         <div id="urlBox" class="url-box">
           <input id="urlInput" type="url" placeholder="https://ujian.sekolah.sch.id" autocomplete="off" />
-          <button class="qr-scan-btn" type="button" onclick="openScanner()">Scan QR</button>
+          <button id="scanQrBtn" class="qr-scan-btn" type="button">Scan QR</button>
         </div>
         <p class="err-text">Isi tautan URL ujian terlebih dahulu.</p>
-        <button id="enterExamBtn" type="button" class="btn btn-primary" onclick="launchExam()">
+        <button id="enterExamBtn" type="button" class="btn btn-primary">
           Masuk &amp; Kunci Layar Ujian
         </button>
       </div>
@@ -213,13 +258,13 @@
         </div>
         <p class="err-text">Masukkan URL yang valid terlebih dahulu.</p>
         <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:14px;">
-          <button type="button" class="btn btn-soft" onclick="resetQr()">Reset</button>
-          <button type="button" class="btn btn-primary" style="margin:0" onclick="makeQr()">Buat QR</button>
+          <button id="resetQrBtn" type="button" class="btn btn-soft">Reset</button>
+          <button id="makeQrBtn" type="button" class="btn btn-primary" style="margin:0">Buat QR</button>
         </div>
         <div id="qrPreview" class="qr-preview">
           <div id="qrcode"></div>
           <span id="qrLinkText" style="font-size:0.76rem;color:var(--muted);word-break:break-all;margin-bottom:12px;"></span>
-          <button type="button" class="btn btn-soft" onclick="saveQrImage()">Unduh Gambar QR</button>
+          <button id="saveQrBtn" type="button" class="btn btn-soft">Unduh Gambar QR</button>
         </div>
       </div>
     </section>
@@ -227,7 +272,7 @@
     <section id="page-history" class="page">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h2 class="panel-title" style="margin:0;">Riwayat Sesi</h2>
-        <button type="button" onclick="clearHistory()" style="background:none;border:none;color:#fda4af;font-size:0.8rem;font-weight:600;cursor:pointer;">Hapus Semua</button>
+        <button id="clearHistoryBtn" type="button" style="background:none;border:none;color:#fda4af;font-size:0.8rem;font-weight:600;cursor:pointer;">Hapus Semua</button>
       </div>
       <div id="historyContainer"></div>
     </section>
@@ -235,16 +280,16 @@
     <section id="page-about" class="page">
       <div class="panel" style="text-align:center;">
         <div class="brand-mark" style="width:62px;height:62px;font-size:24px;margin:4px auto 12px;">AQ</div>
-        <h2 class="panel-title">Aqal Exam v1.2</h2>
+        <h2 class="panel-title">Aqal Exam v2.0</h2>
         <p class="panel-sub" style="margin-bottom:0;">Peramban ujian mandiri dengan alarm deteksi keluar layar.</p>
       </div>
     </section>
 
     <nav class="bottom-nav">
-      <button type="button" class="nav-item active" data-target="page-home" onclick="goPage(this)">Beranda</button>
-      <button type="button" class="nav-item" data-target="page-qr" onclick="goPage(this)">Buat QR</button>
-      <button type="button" class="nav-item" data-target="page-history" onclick="goPage(this)">Riwayat</button>
-      <button type="button" class="nav-item" data-target="page-about" onclick="goPage(this)">Tentang</button>
+      <button type="button" class="nav-item active" data-target="page-home">Beranda</button>
+      <button type="button" class="nav-item" data-target="page-qr">Buat QR</button>
+      <button type="button" class="nav-item" data-target="page-history">Riwayat</button>
+      <button type="button" class="nav-item" data-target="page-about">Tentang</button>
     </nav>
   </div>
 
@@ -253,7 +298,7 @@
       <h3 style="margin:0 0 4px;font-size:1.05rem;">Pindai QR Ujian</h3>
       <p style="margin:0;font-size:0.8rem;color:var(--muted);">Arahkan kamera belakang ke kode QR soal.</p>
       <div id="reader"></div>
-      <button type="button" class="btn btn-soft" onclick="closeScanner()">Batal</button>
+      <button id="closeScanBtn" type="button" class="btn btn-soft">Batal</button>
     </div>
   </div>
 
@@ -266,8 +311,8 @@
     <div class="lock-banner">Layar Terkunci — Keluar hanya lewat tombol <strong>Keluar Ujian</strong></div>
     <iframe id="examFrame" sandbox="allow-forms allow-scripts allow-same-origin allow-popups"></iframe>
     <div class="exam-controls">
-      <button type="button" class="btn btn-soft" style="padding:12px;" onclick="refreshExam()">Muat Ulang</button>
-      <button type="button" class="btn btn-danger" style="padding:12px;" onclick="requestExitExam()">Keluar Ujian</button>
+      <button id="refreshExamBtn" type="button" class="btn btn-soft" style="padding:12px;">Muat Ulang</button>
+      <button id="exitExamBtn" type="button" class="btn btn-danger" style="padding:12px;">Keluar Ujian</button>
     </div>
   </div>
 
@@ -276,280 +321,301 @@
       <h2 style="margin:0 0 8px;font-size:1.2rem;color:#fda4af;">PERINGATAN KELUAR LAYAR!</h2>
       <p id="alarmReason" style="margin:0 0 14px;font-size:0.86rem;color:#e2e8f0;">Terdeteksi keluar atau pindah layar saat ujian berlangsung.</p>
       <p style="margin:0 0 18px;font-size:0.82rem;color:#fca5a5;font-weight:700;">Total Pelanggaran: <span id="alarmStrikeText">1</span>x</p>
-      <button type="button" class="btn btn-danger" onclick="dismissAlarmAndLock()">Matikan Alarm &amp; Kembali</button>
+      <button id="dismissAlarmBtn" type="button" class="btn btn-danger">Matikan Alarm &amp; Kembali</button>
     </div>
   </div>
 
   <script>
-    let isExamRunning = false;
-    let allowExitNavigation = false;
-    let strikes = 0;
-    let activeUrl = "";
-    let timerInterval = null;
-    let secondsElapsed = 0;
-    let qrScanner = null;
-    let wakeLockSentinel = null;
-    let examStartedAt = 0;
-    let audioCtx = null;
-    let alarmTimer = null;
+    (function () {
+      let isExamRunning = false;
+      let allowExitNavigation = false;
+      let strikes = 0;
+      let activeUrl = "";
+      let timerInterval = null;
+      let secondsElapsed = 0;
+      let qrScanner = null;
+      let wakeLockSentinel = null;
+      let examStartedAt = 0;
+      let audioCtx = null;
+      let alarmTimer = null;
 
-    function playBeepPattern() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        [0, 0.22, 0.44].forEach(offset => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(880, now + offset);
-          gain.gain.setValueAtTime(0.22, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.19);
+      function playBeepPattern() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [0, 0.22, 0.44].forEach(offset => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(880, now + offset);
+            gain.gain.setValueAtTime(0.22, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.19);
+          });
+        } catch (_) {}
+      }
+
+      function startAlarm(reasonText) {
+        if (!isExamRunning) return;
+        if (Date.now() - examStartedAt < 2500) return;
+        const overlay = document.getElementById("alarmOverlay");
+        if (overlay.classList.contains("active")) return;
+
+        strikes++;
+        document.getElementById("strikeNum").textContent = strikes;
+        document.getElementById("alarmStrikeText").textContent = strikes;
+        document.getElementById("alarmReason").textContent = reasonText;
+        overlay.classList.add("active");
+
+        try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 400]); } catch (_) {}
+        playBeepPattern();
+        clearInterval(alarmTimer);
+        alarmTimer = setInterval(playBeepPattern, 950);
+      }
+
+      function stopAlarm() {
+        clearInterval(alarmTimer);
+        alarmTimer = null;
+        document.getElementById("alarmOverlay").classList.remove("active");
+      }
+
+      async function lockScreenEnvironment() {
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch (_) {}
+        try {
+          if ("wakeLock" in navigator && !wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+          }
+        } catch (_) {}
+      }
+
+      async function unlockScreenEnvironment() {
+        try {
+          if (wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (_) {}
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          }
+        } catch (_) {}
+      }
+
+      function cleanUrl(raw) {
+        let s = (raw || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+        return s;
+      }
+
+      function startClock() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          secondsElapsed++;
+          const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+          const s = String(secondsElapsed % 60).padStart(2, "0");
+          document.getElementById("hudTimer").textContent = `${m}:${s}`;
+        }, 1000);
+      }
+
+      function saveHistory(url) {
+        try {
+          const items = JSON.parse(localStorage.getItem("aqal_exam_hist") || "[]");
+          items.unshift({ url, date: new Date().toLocaleString("id-ID") });
+          localStorage.setItem("aqal_exam_hist", JSON.stringify(items.slice(0, 10)));
+        } catch (_) {}
+      }
+
+      function renderHistory() {
+        const wrap = document.getElementById("historyContainer");
+        let items = [];
+        try {
+          items = JSON.parse(localStorage.getItem("aqal_exam_hist") || "[]");
+        } catch (_) {}
+        if (!items.length) {
+          wrap.innerHTML = `<div class="panel"><p class="panel-sub" style="margin:0;text-align:center;">Belum ada riwayat ujian.</p></div>`;
+          return;
+        }
+        wrap.innerHTML = "";
+        items.forEach(it => {
+          const card = document.createElement("div");
+          card.className = "hist-card";
+          card.innerHTML = `
+            <div style="overflow:hidden;">
+              <strong style="display:block;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.url}</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">${it.date}</span>
+            </div>
+            <span style="color:var(--primary);font-weight:700;font-size:0.8rem;">Buka</span>
+          `;
+          card.addEventListener("click", () => launchExam(it.url));
+          wrap.appendChild(card);
         });
-      } catch (_) {}
-    }
-
-    function startAlarm(reasonText) {
-      if (!isExamRunning) return;
-      if (Date.now() - examStartedAt < 2000) return;
-      if (document.getElementById("alarmOverlay").classList.contains("active")) return;
-
-      strikes++;
-      document.getElementById("strikeNum").textContent = strikes;
-      document.getElementById("alarmStrikeText").textContent = strikes;
-      document.getElementById("alarmReason").textContent = reasonText;
-      document.getElementById("alarmOverlay").classList.add("active");
-
-      if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 400]);
-      playBeepPattern();
-      clearInterval(alarmTimer);
-      alarmTimer = setInterval(playBeepPattern, 950);
-    }
-
-    function stopAlarm() {
-      clearInterval(alarmTimer);
-      alarmTimer = null;
-      document.getElementById("alarmOverlay").classList.remove("active");
-    }
-
-    async function lockScreenEnvironment() {
-      try {
-        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-          await document.documentElement.requestFullscreen();
-        }
-      } catch (_) {}
-      try {
-        if ("wakeLock" in navigator && !wakeLockSentinel) {
-          wakeLockSentinel = await navigator.wakeLock.request("screen");
-        }
-      } catch (_) {}
-    }
-
-    async function unlockScreenEnvironment() {
-      try {
-        if (wakeLockSentinel) {
-          await wakeLockSentinel.release();
-          wakeLockSentinel = null;
-        }
-      } catch (_) {}
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
-      } catch (_) {}
-    }
-
-    async function dismissAlarmAndLock() {
-      stopAlarm();
-      await lockScreenEnvironment();
-    }
-
-    function goPage(btn) {
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(btn.dataset.target).classList.add("active");
-      if (btn.dataset.target === "page-history") renderHistory();
-    }
-
-    function cleanUrl(raw) {
-      let s = (raw || "").trim();
-      if (!s) return "";
-      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
-      return s;
-    }
-
-    document.getElementById("urlInput").addEventListener("input", () => {
-      document.getElementById("urlBox").classList.remove("error");
-    });
-
-    async function launchExam(customUrl) {
-      const box = document.getElementById("urlBox");
-      const raw = customUrl || document.getElementById("urlInput").value;
-      const url = cleanUrl(raw);
-
-      if (!url) {
-        box.classList.add("error");
-        document.getElementById("urlInput").focus();
-        return;
       }
-      box.classList.remove("error");
 
-      activeUrl = url;
-      strikes = 0;
-      secondsElapsed = 0;
-      isExamRunning = true;
-      allowExitNavigation = false;
-      examStartedAt = Date.now();
+      function launchExam(customUrl) {
+        const inputEl = document.getElementById("urlInput");
+        const boxEl = document.getElementById("urlBox");
+        const url = cleanUrl(customUrl || (inputEl ? inputEl.value : ""));
 
-      document.getElementById("strikeNum").textContent = "0";
-      document.getElementById("hudUrl").textContent = url.replace(/^https?:\/\//, "");
-      document.getElementById("examFrame").src = url;
-      document.getElementById("examScreen").classList.add("active");
+        if (!url) {
+          if (boxEl) boxEl.classList.add("error");
+          if (inputEl) inputEl.focus();
+          return;
+        }
+        if (boxEl) boxEl.classList.remove("error");
 
-      try { history.pushState({ examLock: true }, "", location.href); } catch (_) {}
-      saveHistory(url);
-      startClock();
-      await lockScreenEnvironment();
-    }
+        activeUrl = url;
+        strikes = 0;
+        secondsElapsed = 0;
+        isExamRunning = true;
+        allowExitNavigation = false;
+        examStartedAt = Date.now();
 
-    function startClock() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        secondsElapsed++;
-        const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
-        const s = String(secondsElapsed % 60).padStart(2, "0");
-        document.getElementById("hudTimer").textContent = `${m}:${s}`;
-      }, 1000);
-    }
+        document.getElementById("strikeNum").textContent = "0";
+        document.getElementById("hudTimer").textContent = "00:00";
+        document.getElementById("hudUrl").textContent = url.replace(/^https?:\/\//, "");
+        document.getElementById("examFrame").src = url;
+        document.getElementById("examScreen").classList.add("active");
 
-    function refreshExam() {
-      if (activeUrl) document.getElementById("examFrame").src = activeUrl;
-    }
-
-    async function requestExitExam() {
-      const yakin = confirm("Keluar dari sesi ujian?");
-      if (!yakin) {
-        await lockScreenEnvironment();
-        return;
-      }
-      allowExitNavigation = true;
-      isExamRunning = false;
-      clearInterval(timerInterval);
-      stopAlarm();
-      document.getElementById("examFrame").src = "about:blank";
-      document.getElementById("examScreen").classList.remove("active");
-      await unlockScreenEnvironment();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (isExamRunning && document.hidden) {
-        startAlarm("Layar disembunyikan atau terdeteksi pindah tab/aplikasi.");
-      } else if (isExamRunning && !document.hidden) {
+        try { history.pushState({ examLock: true }, "", location.href); } catch (_) {}
+        saveHistory(url);
+        startClock();
         lockScreenEnvironment();
       }
-    });
 
-    window.addEventListener("popstate", () => {
-      if (isExamRunning && !allowExitNavigation) {
-        try { history.pushState({ examLock: true }, "", location.href); } catch (_) {}
-        startAlarm("Tombol kembali ditekan. Gunakan tombol 'Keluar Ujian'.");
-      }
-    });
+      document.getElementById("enterExamBtn").addEventListener("click", () => launchExam());
 
-    window.addEventListener("beforeunload", (e) => {
-      if (isExamRunning && !allowExitNavigation) {
-        e.preventDefault();
-        e.returnValue = "Sesi ujian masih berlangsung.";
-        return e.returnValue;
-      }
-    });
+      document.getElementById("urlInput").addEventListener("input", () => {
+        document.getElementById("urlBox").classList.remove("error");
+      });
 
-    function makeQr() {
-      const box = document.getElementById("qrBox");
-      const url = cleanUrl(document.getElementById("qrInput").value);
-      if (!url) { box.classList.add("error"); return; }
-      box.classList.remove("error");
-      const holder = document.getElementById("qrcode");
-      holder.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(holder, { text: "AQAL::" + url, width: 185, height: 185 });
-      }
-      document.getElementById("qrLinkText").textContent = url;
-      document.getElementById("qrPreview").classList.add("show");
-    }
+      document.getElementById("refreshExamBtn").addEventListener("click", () => {
+        if (activeUrl) document.getElementById("examFrame").src = activeUrl;
+      });
 
-    function resetQr() {
-      document.getElementById("qrInput").value = "";
-      document.getElementById("qrBox").classList.remove("error");
-      document.getElementById("qrPreview").classList.remove("show");
-    }
-
-    function saveQrImage() {
-      const el = document.querySelector("#qrcode img") || document.querySelector("#qrcode canvas");
-      if (!el) return;
-      const a = document.createElement("a");
-      a.href = el.tagName === "CANVAS" ? el.toDataURL("image/png") : el.src;
-      a.download = "aqal-exam-qr.png";
-      a.click();
-    }
-
-    function openScanner() {
-      document.getElementById("scanModal").classList.add("open");
-      if (typeof Html5Qrcode === "undefined") return;
-      qrScanner = new Html5Qrcode("reader");
-      qrScanner.start(
-        { facingMode: "environment" },
-        { fps: 10, qrbox: { width: 210, height: 210 } },
-        (text) => {
-          const url = text.replace(/^AQAL::/, "");
-          document.getElementById("urlInput").value = url;
-          closeScanner();
-          launchExam(url);
+      document.getElementById("exitExamBtn").addEventListener("click", async () => {
+        const yakin = confirm("Keluar dari sesi ujian?");
+        if (!yakin) {
+          await lockScreenEnvironment();
+          return;
         }
-      ).catch(() => {});
-    }
+        allowExitNavigation = true;
+        isExamRunning = false;
+        clearInterval(timerInterval);
+        stopAlarm();
+        document.getElementById("examFrame").src = "about:blank";
+        document.getElementById("examScreen").classList.remove("active");
+        await unlockScreenEnvironment();
+      });
 
-    function closeScanner() {
-      if (qrScanner) {
-        qrScanner.stop().catch(() => {});
-        qrScanner = null;
+      document.getElementById("dismissAlarmBtn").addEventListener("click", async () => {
+        stopAlarm();
+        await lockScreenEnvironment();
+      });
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+          const targetId = btn.getAttribute("data-target");
+          document.getElementById(targetId).classList.add("active");
+          if (targetId === "page-history") renderHistory();
+        });
+      });
+
+      document.getElementById("makeQrBtn").addEventListener("click", () => {
+        const box = document.getElementById("qrBox");
+        const url = cleanUrl(document.getElementById("qrInput").value);
+        if (!url) { box.classList.add("error"); return; }
+        box.classList.remove("error");
+        const holder = document.getElementById("qrcode");
+        holder.innerHTML = "";
+        if (typeof QRCode !== "undefined") {
+          new QRCode(holder, { text: "AQAL::" + url, width: 185, height: 185 });
+        }
+        document.getElementById("qrLinkText").textContent = url;
+        document.getElementById("qrPreview").classList.add("show");
+      });
+
+      document.getElementById("resetQrBtn").addEventListener("click", () => {
+        document.getElementById("qrInput").value = "";
+        document.getElementById("qrBox").classList.remove("error");
+        document.getElementById("qrPreview").classList.remove("show");
+      });
+
+      document.getElementById("saveQrBtn").addEventListener("click", () => {
+        const el = document.querySelector("#qrcode img") || document.querySelector("#qrcode canvas");
+        if (!el) return;
+        const a = document.createElement("a");
+        a.href = el.tagName === "CANVAS" ? el.toDataURL("image/png") : el.src;
+        a.download = "aqal-exam-qr.png";
+        a.click();
+      });
+
+      document.getElementById("scanQrBtn").addEventListener("click", () => {
+        document.getElementById("scanModal").classList.add("open");
+        if (typeof Html5Qrcode === "undefined") return;
+        qrScanner = new Html5Qrcode("reader");
+        qrScanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 210, height: 210 } },
+          (text) => {
+            const url = text.replace(/^AQAL::/, "");
+            document.getElementById("urlInput").value = url;
+            closeScanner();
+            launchExam(url);
+          }
+        ).catch(() => {});
+      });
+
+      function closeScanner() {
+        if (qrScanner) {
+          qrScanner.stop().catch(() => {});
+          qrScanner = null;
+        }
+        document.getElementById("scanModal").classList.remove("open");
       }
-      document.getElementById("scanModal").classList.remove("open");
-    }
 
-    function saveHistory(url) {
-      const items = JSON.parse(localStorage.getItem("aqal_exam_hist") || "[]");
-      items.unshift({ url, date: new Date().toLocaleString("id-ID") });
-      localStorage.setItem("aqal_exam_hist", JSON.stringify(items.slice(0, 10)));
-    }
+      document.getElementById("closeScanBtn").addEventListener("click", closeScanner);
 
-    function renderHistory() {
-      const items = JSON.parse(localStorage.getItem("aqal_exam_hist") || "[]");
-      const wrap = document.getElementById("historyContainer");
-      if (!items.length) {
-        wrap.innerHTML = `<div class="panel"><p class="panel-sub" style="margin:0;text-align:center;">Belum ada riwayat ujian.</p></div>`;
-        return;
-      }
-      wrap.innerHTML = items.map(it => `
-        <div class="hist-card" onclick="launchExam('${it.url.replace(/'/g, "")}')">
-          <div style="overflow:hidden;">
-            <strong style="display:block;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.url}</strong>
-            <span style="font-size:0.75rem;color:var(--muted);">${it.date}</span>
-          </div>
-          <span style="color:var(--primary);font-weight:700;font-size:0.8rem;">Buka</span>
-        </div>
-      `).join("");
-    }
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        try { localStorage.removeItem("aqal_exam_hist"); } catch (_) {}
+        renderHistory();
+      });
 
-    function clearHistory() {
-      localStorage.removeItem("aqal_exam_hist");
-      renderHistory();
-    }
+      document.addEventListener("visibilitychange", () => {
+        if (isExamRunning && document.hidden) {
+          startAlarm("Layar disembunyikan atau terdeteksi pindah tab/aplikasi.");
+        } else if (isExamRunning && !document.hidden) {
+          lockScreenEnvironment();
+        }
+      });
+
+      window.addEventListener("popstate", () => {
+        if (isExamRunning && !allowExitNavigation) {
+          try { history.pushState({ examLock: true }, "", location.href); } catch (_) {}
+          startAlarm("Tombol kembali ditekan. Gunakan tombol 'Keluar Ujian'.");
+        }
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (isExamRunning && !allowExitNavigation) {
+          e.preventDefault();
+          e.returnValue = "Sesi ujian masih berlangsung.";
+          return e.returnValue;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
